@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisnerlys — ¡Feliz Cumpleaños!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#cumple">Cumpleaños</a>
+        <a href="#galeria">Recuerdos</a>
+        <a href="#mensaje">Mensaje</a>
+        <a href="#" class="nav-aniversario" id="btn-aniversario">♡ Aniversario</a>
+    </nav>
+
+    <!-- Modal: Aún no disponible -->
+    <div id="modal-aniversario" class="modal-overlay">
+        <div class="modal-content modal-aniversario-content">
+            <span class="modal-close" id="modal-close">&times;</span>
+            <h3 class="modal-title script">♡ Aniversario</h3>
+            <p class="modal-text">Aún no está disponible.</p>
+            <p class="modal-subtext">Podrás verlo el sábado 14 de febrero, el día de nuestro aniversario.</p>
+            <div class="modal-countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="modal-days">--</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="modal-hours">--</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="modal-minutes">--</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="modal-seconds">--</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="line">Para ti,</span>
+                <span class="line script">Wisnerlys</span>
+            </h1>
+            <p class="hero-subtitle">Un pequeño rincón hecho con amor para celebrar lo que eres</p>
+            <div class="hero-date">Viernes 13 de Febrero</div>
+            <div class="floating-hearts">❤</div>
+            <a href="#" class="hero-aniversario-btn" id="hero-btn-aniversario">♡ Aniversario — 14 Feb</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Desliza para descubrir</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Cumpleaños -->
+    <section id="cumple" class="section section-cumple">
+        <div class="section-content">
+            <h2 class="section-title script">¡Feliz cumpleaños!</h2>
+            <p class="section-date">13 de Febrero</p>
+            <div class="photo-featured">
+                <img src="img/photo_1_2026-02-11_18-05-46.jpg" alt="Wisnerlys" class="photo-animate zoom-in">
+            </div>
+            <div class="poem-box">
+                <p>Wisnerlys, hoy celebramos el día en que el mundo</p>
+                <p>se volvió más bello con tu llegada.</p>
+                <p class="highlight">Cada año contigo es un regalo,</p>
+                <p>y este cumpleaños es solo el inicio</p>
+                <p>de muchos más que compartiremos juntos.</p>
+                <p class="signature">— Con todo mi amor</p>
+            </div>
+            <div class="birthday-wishes">
+                <span class="wish">✨ Felicidad</span>
+                <span class="wish">💕 Amor</span>
+                <span class="wish">🌸 Belleza</span>
+                <span class="wish">🌟 Magia</span>
+            </div>
+            <div class="tocame-wrapper">
+                <button class="tocame-btn" id="tocame-btn">Tócame</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de fotos - Estilo Bento Polaroid -->
+    <section id="galeria" class="section section-gallery">
+        <div class="section-content">
+            <h2 class="section-title script">Nuestros momentos</h2>
+            <p class="section-date">Algunos recuerdos que guardo en el corazón</p>
+            <p class="gallery-message script">Por seguir coleccionando momentos juntos, te amo</p>
+            <div class="gallery-bento">
+                <div class="polaroid bento-tall animate-reveal" data-tilt="-2"><img src="img/photo_2_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="3"><img src="img/photo_3_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="-1"><img src="img/photo_4_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid bento-wide animate-reveal" data-tilt="2"><img src="img/photo_5_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="-3"><img src="img/photo_6_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="1"><img src="img/photo_7_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid bento-tall animate-reveal" data-tilt="2"><img src="img/photo_8_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="-2"><img src="img/photo_9_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="1"><img src="img/photo_10_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid bento-wide animate-reveal" data-tilt="-1"><img src="img/photo_11_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="3"><img src="img/photo_12_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="-2"><img src="img/photo_13_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="2"><img src="img/photo_14_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid bento-tall animate-reveal" data-tilt="-1"><img src="img/photo_15_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="2"><img src="img/photo_16_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="-3"><img src="img/photo_17_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="1"><img src="img/photo_18_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid bento-wide animate-reveal" data-tilt="-2"><img src="img/photo_19_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+                <div class="polaroid animate-reveal" data-tilt="3"><img src="img/photo_20_2026-02-11_18-05-46.jpg" alt="Momento"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vista Jardín de Girasoles -->
+    <div id="garden-view" class="garden-overlay">
+        <div class="garden-close" id="garden-close">&times;</div>
+        <div class="garden-scene">
+            <svg class="svg-defs" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <g id="sunflower-icon">
+                        <circle cx="50" cy="50" r="12" fill="#3d2914"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(0 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffb300" transform="rotate(30 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(60 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ff8f00" transform="rotate(90 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(120 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffb300" transform="rotate(150 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(180 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ff8f00" transform="rotate(210 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(240 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffb300" transform="rotate(270 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ffd54f" transform="rotate(300 50 50)"/>
+                        <ellipse cx="50" cy="50" rx="25" ry="8" fill="#ff8f00" transform="rotate(330 50 50)"/>
+                    </g>
+                </defs>
+            </svg>
+            <div class="starry-sky-bg"></div>
+            <div class="garden-sunflowers">
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 10%; --y: 60%; --size: 1; --rot: 0deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 25%; --y: 75%; --size: 0.8; --rot: 15deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 40%; --y: 65%; --size: 1.2; --rot: -10deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 60%; --y: 70%; --size: 0.9; --rot: 8deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 75%; --y: 65%; --size: 1.1; --rot: -5deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 90%; --y: 72%; --size: 0.7; --rot: 12deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 15%; --y: 85%; --size: 0.85; --rot: -8deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 50%; --y: 82%; --size: 1; --rot: 3deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 85%; --y: 88%; --size: 0.9; --rot: -15deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 35%; --y: 55%; --size: 0.6; --rot: 20deg"><use href="#sunflower-icon"/></svg>
+                <svg class="sunflower-svg" viewBox="0 0 100 100" style="--x: 70%; --y: 58%; --size: 0.75; --rot: -12deg"><use href="#sunflower-icon"/></svg>
+            </div>
+            <div class="garden-text">
+                <p>Cada segundo a tu lado es un instante maravilloso,</p>
+                <p>solo espero podamos ser eternos</p>
+                <p>que lindo coincidir</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="" class="lightbox-img">
+    </div>
+
+    <!-- Mensaje personal -->
+    <section id="mensaje" class="section section-mensaje">
+        <div class="section-content">
+            <h2 class="section-title script">Mi mensaje para ti</h2>
+            <div class="letter">
+                <p>Querida Wisnerlys,</p>
+                <p>Hoy celebramos tu día. El día en que llegaste a este mundo para iluminarlo, y el día en que llegaste a mi vida para llenarla de sentido.</p>
+                <p>Eres la luz que ilumina mis días, la calma en mis tormentas, la risa que necesito y el amor que nunca imaginé merecer. Cada momento contigo es un tesoro que guardo en el corazón.</p>
+                <p>Te amo hoy, te amaré mañana, y todos los días que estén por venir.</p>
+                <p class="letter-signature script">Para siempre tuyo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cierre -->
+    <footer class="footer">
+        <p class="footer-text script">Hecho con amor para Wisnerlys</p>
+        <p class="footer-date">Febrero 2025</p>
+        <a href="#" class="footer-link" id="footer-btn-aniversario">→ Próximamente: Nuestro aniversario (14 de Febrero)</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+/* ===== Variables y reset ===== */
+:root {
+    --color-bg: #1a0a0f;
+    --color-bg-soft: #251218;
+    --color-rose: #d4a5a5;
+    --color-rose-light: #e8c4c4;
+    --color-gold: #c9a962;
+    --color-gold-soft: #e5d4a1;
+    --color-cream: #f5e6e6;
+    --color-text: #f5e6e6;
+    --color-text-muted: #b8a0a0;
+    --font-script: 'Great Vibes', cursive;
+    --font-body: 'Cormorant Garamond', Georgia, serif;
+    --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ===== Partículas de fondo ===== */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--color-rose);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 15s infinite ease-in-out;
+}
+
+.particle:nth-child(odd) {
+    background: var(--color-gold);
+    opacity: 0.2;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translate(100px, -100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ===== Navegación ===== */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1.5rem 2rem;
+    background: linear-gradient(to bottom, rgba(26, 10, 15, 0.95), transparent);
+    transition: var(--transition);
+}
+
+.nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    transition: color var(--transition);
+}
+
+.nav a:hover {
+    color: var(--color-gold);
+}
+
+.nav-aniversario {
+    color: var(--color-gold) !important;
+    background: linear-gradient(135deg, rgba(201, 169, 98, 0.2), rgba(212, 165, 165, 0.2));
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(201, 169, 98, 0.5);
+    animation: btnPulse 2s ease-in-out infinite;
+}
+
+.nav-aniversario:hover {
+    background: linear-gradient(135deg, rgba(201, 169, 98, 0.4), rgba(212, 165, 165, 0.4));
+    transform: scale(1.05);
+}
+
+@keyframes btnPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.4); }
+    50% { box-shadow: 0 0 20px 4px rgba(201, 169, 98, 0.2); }
+}
+
+/* Botón Aniversario en Hero - llama la atención */
+.hero-aniversario-btn {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-soft));
+    color: var(--color-bg) !important;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    box-shadow: 0 0 30px rgba(201, 169, 98, 0.4);
+    animation: heroBtnGlow 2s ease-in-out infinite;
+    transition: transform var(--transition);
+}
+
+.hero-aniversario-btn:hover {
+    transform: scale(1.08);
+}
+
+@keyframes heroBtnGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(201, 169, 98, 0.3);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(201, 169, 98, 0.5);
+        transform: scale(1.02);
+    }
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--color-bg-soft);
+    border: 1px solid rgba(201, 169, 98, 0.3);
+    border-radius: 12px;
+    padding: 2.5rem;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    line-height: 1;
+    transition: color var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--color-gold);
+}
+
+.modal-title {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+}
+
+.modal-text {
+    font-size: 1.2rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.modal-subtext {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.modal-aniversario-content {
+    max-width: 480px;
+}
+
+.modal-countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.modal-countdown .countdown-item {
+    padding: 1rem 1.25rem;
+    min-width: 70px;
+}
+
+.modal-countdown .countdown-number {
+    font-size: 1.75rem;
+}
+
+/* ===== Hero ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    background: radial-gradient(ellipse at 50% 30%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(212, 165, 165, 0.06) 0%, transparent 40%),
+                linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-soft) 100%);
+}
+
+.hero-content {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-title .script {
+    font-family: var(--font-script);
+    display: block;
+    font-size: 1.4em;
+    color: var(--color-gold);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    animation: fadeInUp 1.2s ease-out 0.3s both;
+}
+
+.hero-date {
+    font-size: 0.9rem;
+    color: var(--color-gold);
+    letter-spacing: 0.2em;
+    margin-top: 0.5rem;
+    animation: fadeInUp 1.2s ease-out 0.4s both;
+}
+
+.floating-hearts {
+    font-size: 2rem;
+    margin-top: 2rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+    font-size: 1.25rem;
+    color: var(--color-gold);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== Secciones ===== */
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.section-content {
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.section-date {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.2em;
+    margin-bottom: 2.5rem;
+}
+
+/* ===== Foto destacada ===== */
+.photo-featured {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(201, 169, 98, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.photo-featured img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* ===== Galería - Estilo Bento Polaroid (Cumpleaños) ===== */
+.section-gallery .section-content {
+    max-width: 1100px;
+}
+
+.gallery-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    perspective: 1000px;
+}
+
+.polaroid {
+    background: #f8f4f0;
+    padding: 0.5rem 0.5rem 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3), 0 8px 25px rgba(0,0,0,0.2);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05) translateY(-8px);
+    box-shadow: 0 15px 40px rgba(201, 169, 98, 0.25), 0 20px 50px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    min-height: 140px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Tamaños Bento */
+.polaroid { grid-column: span 1; grid-row: span 1; }
+.polaroid.bento-tall { grid-row: span 2; }
+.polaroid.bento-wide { grid-column: span 2; }
+
+/* Rotación inicial según data-tilt */
+.polaroid[data-tilt="-3"] { transform: rotate(-3deg); }
+.polaroid[data-tilt="-2"] { transform: rotate(-2deg); }
+.polaroid[data-tilt="-1"] { transform: rotate(-1deg); }
+.polaroid[data-tilt="1"] { transform: rotate(1deg); }
+.polaroid[data-tilt="2"] { transform: rotate(2deg); }
+.polaroid[data-tilt="3"] { transform: rotate(3deg); }
+
+.polaroid[data-tilt="-3"]:hover,
+.polaroid[data-tilt="-2"]:hover,
+.polaroid[data-tilt="-1"]:hover,
+.polaroid[data-tilt="1"]:hover,
+.polaroid[data-tilt="2"]:hover,
+.polaroid[data-tilt="3"]:hover { transform: rotate(0deg) scale(1.05) translateY(-8px); }
+
+/* Animación de entrada */
+.polaroid.animate-reveal {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.polaroid.animate-reveal.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.polaroid.animate-reveal.visible[data-tilt="-3"] { transform: rotate(-3deg); }
+.polaroid.animate-reveal.visible[data-tilt="-2"] { transform: rotate(-2deg); }
+.polaroid.animate-reveal.visible[data-tilt="-1"] { transform: rotate(-1deg); }
+.polaroid.animate-reveal.visible[data-tilt="1"] { transform: rotate(1deg); }
+.polaroid.animate-reveal.visible[data-tilt="2"] { transform: rotate(2deg); }
+.polaroid.animate-reveal.visible[data-tilt="3"] { transform: rotate(3deg); }
+
+.polaroid:nth-child(1) { transition-delay: 0.02s; }
+.polaroid:nth-child(2) { transition-delay: 0.05s; }
+.polaroid:nth-child(3) { transition-delay: 0.08s; }
+.polaroid:nth-child(4) { transition-delay: 0.11s; }
+.polaroid:nth-child(5) { transition-delay: 0.14s; }
+.polaroid:nth-child(6) { transition-delay: 0.17s; }
+.polaroid:nth-child(7) { transition-delay: 0.2s; }
+.polaroid:nth-child(8) { transition-delay: 0.23s; }
+.polaroid:nth-child(9) { transition-delay: 0.26s; }
+.polaroid:nth-child(10) { transition-delay: 0.29s; }
+.polaroid:nth-child(11) { transition-delay: 0.32s; }
+.polaroid:nth-child(12) { transition-delay: 0.35s; }
+.polaroid:nth-child(13) { transition-delay: 0.38s; }
+.polaroid:nth-child(14) { transition-delay: 0.41s; }
+.polaroid:nth-child(15) { transition-delay: 0.44s; }
+.polaroid:nth-child(16) { transition-delay: 0.47s; }
+.polaroid:nth-child(17) { transition-delay: 0.5s; }
+.polaroid:nth-child(18) { transition-delay: 0.53s; }
+.polaroid:nth-child(19) { transition-delay: 0.56s; }
+
+/* ===== Galería dispersa (Aniversario) ===== */
+.section-gallery-scattered .section-content {
+    max-width: 100%;
+    position: relative;
+}
+
+.gallery-scattered {
+    position: relative;
+    min-height: 1200px;
+    margin-top: 3rem;
+}
+
+.polaroid-float {
+    position: absolute;
+    width: 220px;
+    background: #f8f4f0;
+    padding: 0.4rem 0.4rem 1.5rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    left: var(--x);
+    top: var(--y);
+    transform: rotate(var(--rotate));
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, z-index 0.3s;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.polaroid-float:hover {
+    transform: rotate(0deg) scale(1.15) translateY(-10px);
+    box-shadow: 0 20px 50px rgba(201, 169, 98, 0.3);
+    z-index: 100;
+}
+
+.polaroid-float img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.polaroid-float.animate-float {
+    opacity: 0;
+    animation: floatReveal 1s ease-out forwards;
+    animation-delay: calc(var(--delay) * 0.15s);
+}
+
+@keyframes floatReveal {
+    from {
+        opacity: 0;
+        transform: rotate(var(--rotate)) scale(0.5) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(var(--rotate)) scale(1) translateY(0);
+    }
+}
+
+
+/* ===== Lightbox ===== */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 2001;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.lightbox-close:hover {
+    opacity: 1;
+}
+
+.photo-animate.zoom-in {
+    opacity: 0;
+    transform: scale(0.85);
+    animation: zoomIn 1s ease-out forwards;
+}
+
+@keyframes zoomIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== Botón Tócame - Se mueve al intentar tocarlo ===== */
+.tocame-wrapper {
+    position: relative;
+    min-height: 80px;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tocame-btn {
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-gold);
+    background: rgba(201, 169, 98, 0.15);
+    border: 2px solid var(--color-gold);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.3s ease;
+}
+
+.tocame-btn:hover {
+    background: rgba(201, 169, 98, 0.25);
+}
+
+.tocame-btn.ready:hover {
+    background: rgba(201, 169, 98, 0.35);
+    transform: scale(1.05);
+}
+
+/* ===== Jardín de Girasoles - Estilo Noche Estrellada ===== */
+.garden-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.garden-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.garden-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    z-index: 3002;
+    opacity: 0.9;
+}
+
+.garden-close:hover {
+    opacity: 1;
+}
+
+.garden-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* Fondo: La Noche Estrellada de Van Gogh - cuadro real */
+.starry-sky-bg {
+    position: absolute;
+    inset: 0;
+    background: url('img/starry-night.jpg') center center / cover no-repeat;
+}
+
+/* Girasoles */
+.garden-sunflowers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sunflower-svg {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: calc(70px * var(--size));
+    height: calc(70px * var(--size));
+    transform: rotate(var(--rot));
+    animation: sunflowerSway 4s ease-in-out infinite;
+}
+
+.sunflower-svg:nth-child(odd) {
+    animation-delay: -1s;
+}
+
+@keyframes sunflowerSway {
+    0%, 100% { transform: rotate(var(--rot)) rotate(-3deg); }
+    50% { transform: rotate(var(--rot)) rotate(3deg); }
+}
+
+.garden-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 3001;
+    max-width: 90%;
+    padding: 2.5rem 3rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+}
+
+.garden-text p {
+    font-family: var(--font-script);
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.8);
+    line-height: 1.7;
+    margin: 0.4rem 0;
+}
+
+/* Mensaje en galería */
+.gallery-message {
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    margin: 1rem 0 1.5rem;
+}
+
+/* ===== Countdown (Aniversario bloqueado) ===== */
+.hidden {
+    display: none !important;
+}
+
+.countdown-view {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.countdown-content {
+    text-align: center;
+}
+
+.countdown-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.countdown-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.countdown-date {
+    font-size: 1rem;
+    color: var(--color-rose);
+    letter-spacing: 0.2em;
+    margin-bottom: 2.5rem;
+}
+
+.countdown-box {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.countdown-item {
+    background: rgba(37, 18, 24, 0.8);
+    border: 1px solid rgba(201, 169, 98, 0.3);
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    min-width: 90px;
+}
+
+.countdown-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.15em;
+}
+
+.countdown-msg {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.countdown-back {
+    display: inline-block;
+    margin-top: 2rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color var(--transition);
+}
+
+.countdown-back:hover {
+    color: var(--color-gold);
+}
+
+/* ===== Vista "Entrar" (Aniversario desbloqueado) ===== */
+.enter-view {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.enter-content {
+    text-align: center;
+}
+
+.enter-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.enter-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    margin-bottom: 2rem;
+}
+
+.enter-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--color-gold), var(--color-gold-soft));
+    color: var(--color-bg);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(201, 169, 98, 0.3);
+}
+
+.enter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 30px rgba(201, 169, 98, 0.4);
+}
+
+/* ===== Contenido aniversario ===== */
+.anniversary-content {
+    position: relative;
+    z-index: 1;
+}
+
+.anniversary-content .nav {
+    display: flex;
+}
+
+.anniversary-hero {
+    padding-top: 4rem;
+}
+
+.footer-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--color-rose);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--color-gold);
+}
+
+/* Cumpleaños */
+.section-cumple {
+    background: linear-gradient(180deg, transparent 0%, rgba(212, 165, 165, 0.03) 50%, transparent 100%);
+    overflow: visible;
+}
+
+.section-cumple .section-content {
+    position: relative;
+    overflow: visible;
+}
+
+.poem-box {
+    background: rgba(37, 18, 24, 0.6);
+    border: 1px solid rgba(201, 169, 98, 0.2);
+    border-radius: 4px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+.poem-box p {
+    margin-bottom: 0.75rem;
+}
+
+.poem-box .highlight {
+    color: var(--color-gold-soft);
+}
+
+.poem-box .signature {
+    margin-top: 1.5rem;
+    text-align: right;
+    font-style: normal;
+    color: var(--color-rose);
+}
+
+.birthday-wishes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.wish {
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(201, 169, 98, 0.3);
+    border-radius: 2rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.wish:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    transform: translateY(-2px);
+}
+
+/* Aniversario */
+.section-aniversario {
+    background: radial-gradient(ellipse at 50% 50%, rgba(201, 169, 98, 0.05) 0%, transparent 70%);
+}
+
+.anniversary-card {
+    background: transparent;
+    padding: 2rem 0;
+}
+
+.anniversary-text {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.anniversary-text.emphasis {
+    font-size: 1.4rem;
+    color: var(--color-gold);
+}
+
+.hearts-timeline {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.timeline-heart {
+    font-size: 1.5rem;
+    color: var(--color-rose);
+    opacity: 0.6;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+.timeline-heart:nth-child(1) { animation-delay: 0s; }
+.timeline-heart:nth-child(2) { animation-delay: 0.2s; }
+.timeline-heart:nth-child(3) { animation-delay: 0.4s; }
+.timeline-heart:nth-child(4) { animation-delay: 0.6s; }
+.timeline-heart:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Mensaje */
+.section-mensaje {
+    background: linear-gradient(180deg, transparent 0%, rgba(212, 165, 165, 0.04) 50%, transparent 100%);
+}
+
+.letter {
+    background: rgba(37, 18, 24, 0.5);
+    border-left: 3px solid var(--color-gold);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    font-size: 1.15rem;
+}
+
+.letter p {
+    margin-bottom: 1rem;
+}
+
+.letter-signature {
+    font-family: var(--font-script);
+    font-size: 2rem;
+    color: var(--color-gold);
+    margin-top: 1.5rem;
+    text-align: right;
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-text {
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    color: var(--color-rose);
+}
+
+.footer-date {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+}
+
+/* ===== Animaciones al hacer scroll ===== */
+.section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Responsive ===== */
+
+/* Tablet */
+@media (max-width: 900px) {
+    .nav {
+        gap: 1.5rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .nav a {
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        padding: 3rem 1.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    .section-gallery .section-content {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+
+    .gallery-bento {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 180px;
+        gap: 1rem;
+    }
+
+    .gallery-scattered {
+        min-height: 1100px;
+    }
+
+    .polaroid-float {
+        width: 200px;
+    }
+
+    .polaroid-float img {
+        height: 160px;
+    }
+
+    .section-content {
+        max-width: 90%;
+    }
+
+    .modal-content {
+        margin: 1rem;
+        padding: 2rem;
+    }
+
+    .garden-text {
+        padding: 2rem 2.5rem;
+        max-width: 95%;
+    }
+
+    .garden-text p {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .sunflower-svg {
+        width: calc(55px * var(--size));
+        height: calc(55px * var(--size));
+    }
+
+    .tocame-wrapper {
+        min-height: 70px;
+    }
+
+    .hero-aniversario-btn {
+        padding: 0.9rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Móvil */
+@media (max-width: 600px) {
+    .nav {
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav a {
+        font-size: 0.8rem;
+    }
+
+    .nav-aniversario {
+        padding: 0.35rem 0.75rem;
+    }
+
+    .hero {
+        padding: 3rem 1rem 2rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 10vw, 3.5rem);
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hero-date {
+        font-size: 0.8rem;
+    }
+
+    .scroll-indicator {
+        bottom: 1rem;
+        font-size: 0.65rem;
+    }
+
+    .section {
+        padding: 3rem 1rem;
+    }
+
+    .section-title {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .section-date {
+        font-size: 0.8rem;
+    }
+
+    .poem-box,
+    .letter {
+        padding: 1.25rem;
+        font-size: 1rem;
+    }
+
+    .gallery-bento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+        gap: 0.75rem;
+    }
+
+    .polaroid.bento-wide {
+        grid-column: span 2;
+    }
+
+    .polaroid {
+        padding: 0.4rem 0.4rem 1.25rem;
+    }
+
+    .gallery-scattered {
+        min-height: 1100px;
+    }
+
+    .polaroid-float {
+        width: 170px;
+    }
+
+    .polaroid-float img {
+        height: 140px;
+    }
+
+    .photo-featured {
+        max-width: 100%;
+    }
+
+    .photo-featured img {
+        max-height: 280px;
+    }
+
+    .birthday-wishes {
+        gap: 0.5rem;
+    }
+
+    .wish {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .tocame-wrapper {
+        min-height: 60px;
+        margin-top: 1.5rem;
+    }
+
+    .tocame-btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .modal-content {
+        margin: 1rem;
+        padding: 1.5rem;
+        max-width: calc(100% - 2rem);
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+    }
+
+    .modal-text {
+        font-size: 1rem;
+    }
+
+    .modal-subtext {
+        font-size: 0.85rem;
+    }
+
+    .modal-countdown {
+        margin-top: 1.25rem;
+        gap: 0.75rem;
+    }
+
+    .modal-countdown .countdown-item {
+        min-width: 60px;
+        padding: 0.75rem 1rem;
+    }
+
+    .modal-countdown .countdown-number {
+        font-size: 1.5rem;
+    }
+
+    .garden-close {
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+    }
+
+    .garden-text {
+        padding: 1.5rem 2rem;
+        max-width: 95%;
+    }
+
+    .garden-text p {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+    }
+
+    .sunflower-svg {
+        width: calc(45px * var(--size));
+        height: calc(45px * var(--size));
+    }
+
+    .countdown-view,
+    .enter-view {
+        padding: 1.5rem;
+    }
+
+    .countdown-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .countdown-box {
+        gap: 0.5rem;
+    }
+
+    .countdown-item {
+        min-width: 60px;
+        padding: 0.75rem;
+    }
+
+    .countdown-number {
+        font-size: 1.75rem;
+    }
+
+    .countdown-label {
+        font-size: 0.65rem;
+    }
+
+    .enter-btn {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+
+    .footer {
+        padding: 2rem 1rem;
+    }
+
+    .footer-text {
+        font-size: 1.25rem;
+    }
+
+    .lightbox-close {
+        top: 1rem;
+        right: 1rem;
+        font-size: 2rem;
+    }
+
+    .lightbox-img {
+        max-width: 95vw;
+        max-height: 85vh;
+    }
+
+    .gallery-message {
+        font-size: 1.25rem;
+    }
+}
+
+/* Móvil pequeño */
+@media (max-width: 400px) {
+    .nav a {
+        font-size: 0.75rem;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .gallery-bento {
+        grid-auto-rows: 140px;
+    }
+
+    .polaroid-float {
+        width: 150px;
+    }
+
+    .polaroid-float img {
+        height: 120px;
+    }
+
+    .sunflower-svg {
+        width: calc(38px * var(--size));
+        height: calc(38px * var(--size));
+    }
+
+    .garden-text p {
+        font-size: 1.25rem;
+    }
+
+    .countdown-item {
+        min-width: 55px;
+    }
+
+    .countdown-number {
+        font-size: 1.5rem;
+    }
+}
+
+/* Orientación horizontal en móvil */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 2rem 1rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .garden-text {
+        padding: 1rem 1.5rem;
+    }
+
+    .garden-text p {
+        font-size: 1.25rem;
+    }
+}
